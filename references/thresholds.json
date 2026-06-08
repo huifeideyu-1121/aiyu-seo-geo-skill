@@ -1,0 +1,66 @@
+{
+  "_comment": "SEO/GEO 诊断红线与评分阈值。学员可按自己品类/阶段调整。所有评分 1-5：5=优秀，1=严重问题。",
+
+  "technical": {
+    "_comment": "Core Web Vitals 用 Google 官方阈值（field data 最准；instant_pages 的 timing 是 lab 近似，仅供参考）。",
+    "lcp_ms": {"good": 2500, "needs_improvement": 4000},
+    "inp_ms": {"good": 200, "needs_improvement": 500},
+    "cls": {"good": 0.1, "needs_improvement": 0.25},
+    "ttfb_ms": {"good": 800, "needs_improvement": 1800},
+    "page_load_ms_lab": {"good": 2500, "warn": 5000},
+    "min_word_count_product": 300,
+    "min_word_count_blog": 800,
+    "min_internal_links": 3
+  },
+
+  "rankings": {
+    "_comment": "排名名次分桶（rank_absolute）。",
+    "page1": 10,
+    "page1_strong": 3,
+    "striking_distance": [11, 20],
+    "low_hanging": [4, 15],
+    "_note": "striking_distance（11-20名）= 优化一把就能上首页的词，是最高 ROI 的优化对象。"
+  },
+
+  "authority": {
+    "_comment": "权重/引用域。DataforSEO backlinks 未开通时用 SimilarWeb referring_domains 代理。",
+    "referring_domains": {"weak": 50, "ok": 200, "strong": 1000},
+    "domain_rank_dataforseo": {"weak": 100, "ok": 300, "strong": 600}
+  },
+
+  "geo": {
+    "_comment": "GEO/AI 可见度。ai_traffic_share = SimilarWeb 报告的 AI 引荐流量占比。citation_rate = AI 引用测试里被提及的 query 比例。",
+    "ai_traffic_share_pct": {"none": 0.1, "emerging": 1.0, "established": 3.0},
+    "citation_rate": {"absent": 0, "weak": 0.2, "present": 0.5},
+    "extractability_checklist": [
+      "页面有清晰的 H1 + 语义化 H2/H3 结构",
+      "关键问题用 FAQ / 问答式段落直接回答（AI 易抽取）",
+      "有 Product / FAQPage / Organization / Review JSON-LD 结构化数据",
+      "实体清晰（品牌名/产品名/类目在首屏和 title 明确）",
+      "有可被引用的事实性内容（对比表、规格、定义、清单）",
+      "内容新鲜（有更新日期，AI 偏好近期内容）",
+      "权威信号（关于页/作者/评论/媒体提及）"
+    ]
+  },
+
+  "scoring_weights": {
+    "_comment": "加权（Stage7 算总分）。GEO 权重 1.5，因 AI 搜索是增量战场且多数站没做。缺数据的维度自动不计入分母。",
+    "technical": 1.0,
+    "onpage": 1.0,
+    "indexation": 1.0,
+    "rankings": 1.2,
+    "keyword_gap": 1.2,
+    "content": 1.0,
+    "structure": 0.8,
+    "schema": 0.8,
+    "geo_ready": 1.5,
+    "authority": 1.0,
+    "geo": 1.5
+  },
+
+  "verdict_bands": {
+    "_comment": "加权总分 → 整体健康度档。",
+    "healthy": 4.0,
+    "needs_work": 3.0
+  }
+}

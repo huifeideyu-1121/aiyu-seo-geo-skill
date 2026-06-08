@@ -1,0 +1,15 @@
+# 运行时产物 / 缓存（诊断会话数据，含网站私有数据，绝不入库）
+state/*.json
+__pycache__/
+*.pyc
+*.pyo
+*.output
+
+# 密钥绝不入库（key 在 ~/.claude/settings.json，不在本仓库）
+.env
+*.env
+settings.json
+settings.local.json
+
+# 系统
+.DS_Store

@@ -1,0 +1,56 @@
+{
+  "_comment": "本 skill 用到的 DataforSEO 端点。auth = HTTP Basic（DATAFORSEO_LOGIN:PASSWORD）。location_code 2840=US。每次调用前脚本自动从 ~/.claude/settings.json env 读凭据。",
+  "_verified": "已用真实电商站点实测通过",
+
+  "ranked_keywords": {
+    "endpoint": "POST /v3/dataforseo_labs/google/ranked_keywords/live",
+    "cost_per_call_usd": 0.011,
+    "verified": true,
+    "body": [{"target": "DOMAIN", "location_code": 2840, "language_code": "en", "limit": 200}],
+    "parse": "tasks[0].result[0].items[].keyword_data.keyword + .ranked_serp_element.serp_item.rank_absolute + .keyword_data.keyword_info.search_volume",
+    "use": "Stage2 站点当前排到的所有词 + 名次 + 搜索量"
+  },
+
+  "domain_intersection": {
+    "endpoint": "POST /v3/dataforseo_labs/google/domain_intersection/live",
+    "cost_per_call_usd": 0.011,
+    "verified": true,
+    "body": [{"target1": "COMPETITOR", "target2": "YOUR_DOMAIN", "intersections": false, "location_code": 2840, "language_code": "en", "limit": 100}],
+    "_note": "intersections:false + target1=竞品 target2=你 → 返回竞品排到但你没排到的词（=内容缺口路线图）。要交集词则 intersections:true。",
+    "parse": "tasks[0].result[0].items[].keyword_data.keyword + .keyword_info.search_volume",
+    "use": "Stage3 竞品关键词缺口"
+  },
+
+  "on_page_instant": {
+    "endpoint": "POST /v3/on_page/instant_pages",
+    "cost_per_call_usd": 0.00125,
+    "verified": true,
+    "body": [{"url": "PAGE_URL", "enable_javascript": true}],
+    "parse": "tasks[0].result[0].items[0]: .meta(title/description/htags/internal_links_count/content.plain_text_word_count) + .page_timing + .checks",
+    "use": "Stage1 技术体检 + Stage4 on-page（逐个关键 URL 跑）。带 JS 渲染，能看到部分 JS 注入内容。"
+  },
+
+  "keyword_volume": {
+    "endpoint": "POST /v3/keywords_data/google_ads/search_volume/live",
+    "cost_per_call_usd": 0.05,
+    "verified": true,
+    "_note": "复用选品调研 stage2_keyword_volume 逻辑；给目标词/缺口词补搜索量+CPC。",
+    "use": "可选：给核心目标词估量"
+  },
+
+  "lighthouse": {
+    "endpoint": "POST /v3/on_page/lighthouse/task_post (task-based, 需轮询)",
+    "verified": false,
+    "_note": "真实 CWV/性能评分。task-based 要轮询，成本略高。v1 先用 instant_pages 的 page_timing 做 lab 近似；需要 field CWV 再启用本端点或 PageSpeed Insights API。",
+    "use": "Stage1 CWV 深度（可选增强）"
+  },
+
+  "backlinks_summary": {
+    "endpoint": "POST /v3/backlinks/summary/live",
+    "cost_per_call_usd": null,
+    "verified": false,
+    "_status": "2026-06-06 实测【未开通】：Access denied，需单独订阅 backlinks API。",
+    "_fallback": "用 SimilarWeb(radeance) 的 total_incoming_referring_domains / top_incoming_referring_domains 做引用域代理（免费，已在 stage_similarweb.sh 抓）。若用户开通了 backlinks 订阅，可启用本端点拿更准数据。",
+    "use": "Stage5 权重（回退到 SimilarWeb）"
+  }
+}
