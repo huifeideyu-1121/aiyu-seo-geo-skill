@@ -7,7 +7,7 @@
 
 set +e
 if [ $# -lt 2 ]; then echo "Usage: stage_schema_hreflang.sh <session_id> <url1> [url2] ..." >&2; exit 1; fi
-SID="$1"; shift; URLS=("$@"); SK="$HOME/.claude/skills/【AI与鱼】SEO-GEO诊断"
+SID="$1"; shift; URLS=("$@"); SK="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 echo "🔍 Schema + hreflang 检测（${#URLS[@]} 个 URL，静态 HTML）"
 TMP=$(mktemp -d); i=0
 for u in "${URLS[@]}"; do i=$((i+1)); curl -s --max-time 25 -A "Mozilla/5.0" "$u" > "$TMP/p$i.html" 2>/dev/null; echo "$u" >> "$TMP/urls.txt"; done

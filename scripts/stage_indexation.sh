@@ -6,7 +6,7 @@
 
 set +e
 if [ $# -lt 2 ]; then echo "Usage: stage_indexation.sh <session_id> <domain>" >&2; exit 1; fi
-SID="$1"; DOMAIN="$2"; SK="$HOME/.claude/skills/【AI与鱼】SEO-GEO诊断"
+SID="$1"; DOMAIN="$2"; SK="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SERP=$(python3 -c "import json;print(json.load(open('$HOME/.claude/settings.json')).get('env',{}).get('SERPAPI_KEY',''))")
 
 echo "🔍 收录与覆盖：$DOMAIN"

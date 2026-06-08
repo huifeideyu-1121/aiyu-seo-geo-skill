@@ -10,7 +10,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-STATE_DIR = Path.home() / ".claude" / "skills" / "【AI与鱼】SEO-GEO诊断" / "state"
+STATE_DIR = Path(__file__).resolve().parent.parent / "state"
 STATE_DIR.mkdir(exist_ok=True, parents=True)
 
 

@@ -7,7 +7,7 @@
 set +e
 if [ $# -lt 2 ]; then echo "Usage: stage0_find_competitors.sh <session_id> <domain> [loc]" >&2; exit 1; fi
 SID="$1"; DOMAIN="$2"; LOC="${3:-2840}"
-SK="$HOME/.claude/skills/【AI与鱼】SEO-GEO诊断"
+SK="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 L=$(python3 -c "import json;print(json.load(open('$HOME/.claude/settings.json')).get('env',{}).get('DATAFORSEO_LOGIN',''))")
 P=$(python3 -c "import json;print(json.load(open('$HOME/.claude/settings.json')).get('env',{}).get('DATAFORSEO_PASSWORD',''))")
 if [ -z "$L" ]; then echo "❌ DataforSEO 未配置"; python3 "$SK/scripts/state_helpers.py" record "$SID" stage_0 competitors_found skipped "DataforSEO 未配置"; exit 1; fi

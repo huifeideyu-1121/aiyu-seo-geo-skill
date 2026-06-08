@@ -7,7 +7,7 @@
 
 set +e
 if [ $# -lt 3 ]; then echo "Usage: stage_geo_determ.sh <session_id> <domain> <url1> [url2] ..." >&2; exit 1; fi
-SID="$1"; DOMAIN="$2"; shift 2; URLS=("$@"); SK="$HOME/.claude/skills/【AI与鱼】SEO-GEO诊断"
+SID="$1"; DOMAIN="$2"; shift 2; URLS=("$@"); SK="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 echo "🔍 GEO 确定性审计：$DOMAIN（llms.txt + AI-bot + 可抽取性，全自抓）"
 TMP=$(mktemp -d)
 curl -s --max-time 20 -A "Mozilla/5.0" "https://$DOMAIN/llms.txt" -o "$TMP/llms.txt" -w "%{http_code}" > "$TMP/llms.code" 2>/dev/null

@@ -12,7 +12,7 @@ if [ $# -lt 3 ]; then echo "Usage: stage3_keyword_gap.sh <session_id> <your_doma
 SID="$1"; YOU="$2"; shift 2
 LOC=2840; SEED=""; COMPS=()
 for a in "$@"; do case "$a" in --loc=*) LOC="${a#--loc=}";; --seed=*) SEED="${a#--seed=}";; *) COMPS+=("$a");; esac; done
-SK="$HOME/.claude/skills/【AI与鱼】SEO-GEO诊断"
+SK="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 L=$(python3 -c "import json;print(json.load(open('$HOME/.claude/settings.json')).get('env',{}).get('DATAFORSEO_LOGIN',''))")
 P=$(python3 -c "import json;print(json.load(open('$HOME/.claude/settings.json')).get('env',{}).get('DATAFORSEO_PASSWORD',''))")
 if [ -z "$L" ]; then echo "❌ DataforSEO 未配置"; python3 "$SK/scripts/state_helpers.py" record "$SID" stage_3 keyword_gap skipped "DataforSEO 未配置"; exit 1; fi

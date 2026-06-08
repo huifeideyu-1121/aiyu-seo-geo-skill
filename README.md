@@ -11,11 +11,12 @@
 
 没有 key 也能跑出完整的免费层诊断；有 key 则自动解锁完整层。
 
-## 安装
+## 安装（Claude Code / Codex 双端通用）
 
-把本目录放到 `~/.claude/skills/` 下即可（Claude Code 会自动识别）。
+- **Claude Code**：放到 `~/.claude/skills/` 下。
+- **Codex**：放到 `~/.agents/skills/`（或仓库内 `.agents/skills/`、`/etc/codex/skills/`）下。
 
-> ⚠️ 请保持目录名为 **`【AI与鱼】SEO-GEO诊断`**（脚本内有按此名引用的路径）。如需改名，需同步修改 `scripts/state_helpers.py` 的 `STATE_DIR` 与各 `*.sh` 顶部的 `SK=` 路径。
+两端都会按 `SKILL.md` 的 `description` 自动触发，也可显式调用。脚本路径**全部相对自身定位**——目录叫什么名字、装在哪个位置都能跑，诊断会话数据写在 skill 自己的 `state/` 下。
 
 ## 配置 key（可选，仅完整层需要）
 

@@ -39,7 +39,7 @@ metadata:
 
 所有脚本在 `scripts/`，通过 `state_helpers.py` 共享 session 状态（存 `state/<session>.json`）。**Claude 启动时先 init：**
 ```bash
-python3 ~/.claude/skills/【AI与鱼】SEO-GEO诊断/scripts/state_helpers.py init <session> audit <domain>
+python3 scripts/state_helpers.py init <session> audit <domain>   # 路径相对本 skill 根目录
 ```
 
 | Stage | 脚本 | 数据源 | 成本 |
@@ -71,7 +71,7 @@ python3 ~/.claude/skills/【AI与鱼】SEO-GEO诊断/scripts/state_helpers.py in
 **若检测到缺付费 key（DataForSEO / Apify），不要默默走免费层——主动问用户二选一（带费用提示）：**
 - **[A] 免费层**：零成本零配置，给 7 维自抓诊断；排名/竞品/流量/AI 标为 🔒（连接后可见）。
 - **[B] 连接付费源解锁完整版**：⚠️**必须先告知费用**——第三方付费 API，按量计费，**一次完整诊断约 $0.25–0.40**（多为 SimilarWeb），有免费试用额度、不会自动大额续费，但会产生费用。
-  - 选 B → **读 `references/connect-paid-apis.md`，一步步引导用户申请**（一次只引导他要连的那个）→ 填到 `~/.claude/settings.json` 的 `env` → **重启 Claude Code** → 重跑 preflight 确认 ✅ → 再跑付费 Stage。
+  - 选 B → **读 `references/connect-paid-apis.md`，一步步引导用户申请**（一次只引导他要连的那个）→ 填到 `~/.claude/settings.json`（Codex 用户填到 shell 环境变量或 Codex 配置）的 `env` → **重启 Claude Code** → 重跑 preflight 确认 ✅ → 再跑付费 Stage。
 - **先问一句**：这是不是用户**自己的网站**？是 → 建议连**免费的 GSC**（一手数据最准）；不是（审别人的站）→ 只能用第三方。
 - 用户不连也完全 OK，走免费层，缺的维度在报告里如实标 🔒。
 

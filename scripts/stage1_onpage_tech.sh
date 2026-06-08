@@ -8,7 +8,7 @@
 
 set +e
 if [ $# -lt 2 ]; then echo "Usage: stage1_onpage_tech.sh <session_id> <url1> [url2] ..." >&2; exit 1; fi
-SID="$1"; shift; URLS=("$@"); SK="$HOME/.claude/skills/【AI与鱼】SEO-GEO诊断"
+SID="$1"; shift; URLS=("$@"); SK="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOST=$(python3 -c "import sys;from urllib.parse import urlparse;print(urlparse(sys.argv[1]).netloc)" "${URLS[0]}")
 ROBOTS=$(curl -s --max-time 15 -A "Mozilla/5.0" -o /dev/null -w "%{http_code}" "https://$HOST/robots.txt")
 SMAP=$(curl -s --max-time 15 -A "Mozilla/5.0" -o /dev/null -w "%{http_code}" "https://$HOST/sitemap.xml")

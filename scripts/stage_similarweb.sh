@@ -7,7 +7,7 @@
 set +e
 if [ $# -lt 2 ]; then echo "Usage: stage_similarweb.sh <session_id> <domain1> [domain2] ..." >&2; exit 1; fi
 SID="$1"; shift; DOMAINS=("$@")
-SK="$HOME/.claude/skills/【AI与鱼】SEO-GEO诊断"
+SK="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APIFY=$(python3 -c "import json;print(json.load(open('$HOME/.claude/settings.json')).get('env',{}).get('APIFY_TOKEN',''))")
 if [ -z "$APIFY" ]; then echo "❌ APIFY_TOKEN 未配置"; python3 "$SK/scripts/state_helpers.py" record "$SID" shared similarweb skipped "APIFY_TOKEN 未配置"; exit 1; fi
 
