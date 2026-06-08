@@ -2,7 +2,7 @@
 
 给任意网站做**从零开始的全面 SEO + GEO（生成式引擎 / AI 搜索可见度）诊断**，输出一份带**优先级整改路线图**的报告（Markdown + 自包含 HTML，可直接发客户）。
 
-适用于 Claude Code 的 Skill 体系：输入一个域名即可，从技术体检到 AI 可见度逐项实测，每个结论都带数据和来源。
+适用于 Claude Code 与 OpenAI Codex 的 Skill 体系（双端通用）：输入一个域名即可，从技术体检到 AI 可见度逐项实测，每个结论都带数据和来源。
 
 ## 两层能力
 
@@ -20,18 +20,26 @@
 
 ## 配置 key（可选，仅完整层需要）
 
-**key 不在本仓库里。** 统一填到 `~/.claude/settings.json` 的 `env` 字段，填完**重启 Claude Code** 生效。具体怎么申请、填哪个字段、各自费用，见 [`references/connect-paid-apis.md`](references/connect-paid-apis.md)。
+**key 不在本仓库里。** 脚本统一从**环境变量**读取，按你用的工具注入：
 
-```jsonc
-{ "env": {
-  "DATAFORSEO_LOGIN": "...", "DATAFORSEO_PASSWORD": "...",
-  "APIFY_TOKEN": "...", "SERPAPI_KEY": "..."
-}}
-```
+- **Claude Code**：填到 `~/.claude/settings.json` 的 `env` 字段，重启 Claude Code 生效：
+  ```jsonc
+  { "env": {
+    "DATAFORSEO_LOGIN": "...", "DATAFORSEO_PASSWORD": "...",
+    "APIFY_TOKEN": "...", "SERPAPI_KEY": "..."
+  }}
+  ```
+- **Codex**：导出为 shell 环境变量（如写进 `~/.zshrc`），或填到 Codex 配置：
+  ```bash
+  export DATAFORSEO_LOGIN=... DATAFORSEO_PASSWORD=...
+  export APIFY_TOKEN=... SERPAPI_KEY=...
+  ```
+
+具体怎么申请、各自费用，见 [`references/connect-paid-apis.md`](references/connect-paid-apis.md)。不填也能跑完整的免费层诊断。
 
 ## 用法
 
-在 Claude Code 里直接说「帮我诊断 example.com 的 SEO」或「给这个网站做 SEO/GEO 体检」即可触发。
+在 Claude Code 或 Codex 里，直接说「帮我诊断 example.com 的 SEO」或「给这个网站做 SEO/GEO 体检」即可自动触发；也可显式调用（Codex：`/skills` 或 `$skill-name`）。
 
 ## 关于
 
